@@ -1,22 +1,6 @@
-from .nodes import (
-    PresetPromptLoader,
-    PresetPromptSaver,
-    PresetSettingsLoader,
-    PresetSettingsSaver,
-)
+from .nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
+from . import routes
 
-NODE_CLASS_MAPPINGS = {
-    "PresetPromptLoaderNode": PresetPromptLoader,
-    "PresetPromptSaverNode": PresetPromptSaver,
-    "PresetSettingsLoaderNode": PresetSettingsLoader,
-    "PresetSettingsSaverNode": PresetSettingsSaver,
-}
-
-NODE_DISPLAY_NAME_MAPPINGS = {
-    "PresetPromptLoaderNode": "Preset Prompt Loader 🗂️",
-    "PresetPromptSaverNode": "Preset Prompt Saver 💾",
-    "PresetSettingsLoaderNode": "Preset Settings Loader ⚙️",
-    "PresetSettingsSaverNode": "Preset Settings Saver 📝",
-}
+WEB_DIRECTORY = "./js"
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]
