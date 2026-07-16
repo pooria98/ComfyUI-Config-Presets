@@ -1,5 +1,6 @@
 import os
 import json
+import re
 import pandas as pd
 import comfy.samplers  # Taps into ComfyUI's native sampler/scheduler listings
 import folder_paths  # Taps into ComfyUI's native model folder tracking
@@ -72,8 +73,8 @@ def apply_style_text(input_text: str, style_text: str) -> str:
     """
     if not style_text:
         return input_text
-    if "{prompt}" in style_text:
-        return style_text.replace("{prompt}", input_text)
+    if re.search(r"(?i)\{prompt\}", style_text):
+        return re.sub(r"(?i)\{prompt\}", input_text, style_text)
     if input_text:
         return f"{style_text}, {input_text}"
     return style_text
